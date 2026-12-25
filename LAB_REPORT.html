@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lab Sheet 13 Report - PS/2022/173</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 32px auto; color: #1f2937; line-height: 1.45; }
+    h1, h2 { color: #1b6ca8; }
+    .meta { display: grid; grid-template-columns: 180px 1fr; border: 1px solid #d1d5db; padding: 12px; }
+    .answer { border-top: 1px solid #d1d5db; padding: 12px 0; }
+    code { background: #f3f4f6; padding: 2px 5px; }
+  </style>
+</head>
+<body>
+  <h1>Patient Feedback Box - Lab Sheet 13</h1>
+  <div class="meta">
+    <strong>Name</strong><span>A. P. D. C. Pathirana</span>
+    <strong>Student ID</strong><span>PS/2022/173</span>
+    <strong>Date</strong><span>25 December 2026</span>
+    <strong>Course code</strong><span>COSC 32133 / BECS 32263</span>
+    <strong>Course name</strong><span>Full-Stack Software Development</span>
+  </div>
+
+  <h2>Task 8 Answers</h2>
+  <div class="answer"><strong>1. Docker image versus container</strong><p>An image is a read-only build template containing application files and runtime dependencies. A container is a running instance of an image with its own writable layer and process state. Docker Compose built <code>feedback-backend</code> and <code>feedback-frontend</code>; MongoDB used the ready-made <code>mongo:7</code> image.</p></div>
+  <div class="answer"><strong>2. Why Dockerfiles use two stages</strong><p>The first stage provides build tools and dependencies and creates the compiled result. The backend stage compiles the Maven JAR; the frontend stage compiles React and generates <code>dist</code>. The second stage copies only the runnable JAR or static files into a smaller runtime image, excluding source code and build tools.</p></div>
+  <div class="answer"><strong>3. Why <code>mongo</code> is used instead of <code>localhost</code></strong><p>Each Compose container has its own network namespace. Inside the backend container, <code>localhost</code> means the backend container itself. Compose DNS resolves the service name <code>mongo</code> to the MongoDB container on the shared Compose network.</p></div>
+  <div class="answer"><strong>4. nginx API proxy and relative React URL</strong><p>The nginx <code>location /api/</code> rule forwards browser API requests to <code>http://backend:8080</code>. The React code uses <code>/api/feedback</code> so it remains deployment-independent: Vite forwards the relative URL during development and nginx forwards it in Docker.</p></div>
+  <div class="answer"><strong>5. JUnit versus Selenium</strong><p>JUnit unit tests test isolated service/controller behavior and use mocks, although the <code>@WebMvcTest</code> slice starts a lightweight Spring test context. Selenium tests exercise the real browser, frontend, nginx, backend, and MongoDB end to end. Selenium requires the complete application and database; JUnit Task 4 does not require MongoDB.</p></div>
+  <div class="answer"><strong>6. What is a mock?</strong><p>A mock is a controlled fake implementation used to replace a dependency. It lets tests verify calls and return predetermined values without external infrastructure. <code>FeedbackControllerTest</code> mocked <code>FeedbackService</code> with <code>@MockitoBean</code>, so it did not need MongoDB.</p></div>
+  <div class="answer"><strong>7. MongoDB persistence</strong><p>Feedback remains after <code>docker compose down</code> followed by <code>docker compose up -d</code> because the named <code>mongo-data</code> volume preserves MongoDB files outside the containers. <code>docker compose down -v</code> removes the containers and named volume, so stored feedback is deleted.</p></div>
+
+  <h2>Validation Evidence</h2>
+  <p>Backend JUnit suite: 6 tests run, 0 failures, 0 errors.</p>
+  <p>Frontend: npm build completed successfully.</p>
+  <p>Docker Compose: application, backend, frontend, and MongoDB configured as a complete stack.</p>
+  <p>Selenium suite: 3 tests run, 0 failures, 0 errors.</p>
+  <p>Persistence check: feedback remained available after <code>docker compose down</code> and <code>docker compose up -d</code>.</p>
+  <h2>Screenshots</h2>
+  <p><strong>Patient Feedback Box UI</strong></p>
+  <img src="feedback-ui.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <p><strong>REST API response</strong></p>
+  <img src="feedback-api.png" style="max-width:100%; border:1px solid #d1d5db;">
+</body>
+</html>

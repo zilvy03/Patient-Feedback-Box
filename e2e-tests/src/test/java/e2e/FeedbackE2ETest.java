@@ -1,0 +1,73 @@
+package e2e;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+class FeedbackE2ETest {
+    private static final String BASE_URL =
+            System.getProperty("baseUrl", "http://localhost:3000");
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    @BeforeEach
+    void setUp() {
+        ChromeOptions options = new ChromeOptions();
+        if (Boolean.getBoolean("headless")) {
+            options.addArguments("--headless=new");
+        }
+        driver = new ChromeDriver(options);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        driver.get(BASE_URL);
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
+    private void submitFeedback(String name, String message) {
+        driver.findElement(By.id("name")).sendKeys(name);
+        driver.findElement(By.id("message")).sendKeys(message);
+        driver.findElement(By.id("submit")).click();
+    }
+
+    @Test
+    void submittedFeedbackAppearsInTheList() {
+        String message = "Very caring staff " + System.currentTimeMillis();
+        submitFeedback("Selenium Tester", message);
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.id("feedback-list"), message));
+    }
+
+    @Test
+    void emptyFormShowsAnErrorMessage() {
+        driver.findElement(By.id("submit")).click();
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.id("error"))).getText();
+        assertTrue(text.contains("Please enter your name and a message"));
+    }
+
+    @Test
+    void feedbackIsStillThereAfterReload() {
+        String message = "Clean ward " + System.currentTimeMillis();
+        submitFeedback("Selenium Tester", message);
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.id("feedback-list"), message));
+        driver.navigate().refresh();
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(
+                By.id("feedback-list"), message));
+    }
+}

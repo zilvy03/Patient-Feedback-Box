@@ -1,0 +1,13 @@
+:root { font-family: 'Segoe UI', system-ui, sans-serif; color: #14213d; }
+body { margin: 0; background: #eef2f6; }
+.page { max-width: 560px; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0 0 0.25rem; }
+h2 { margin-top: 2rem; font-size: 1.2rem; }
+.muted { color: #5b6b82; }
+.card { display: flex; flex-direction: column; gap: 0.4rem; background: #fff; border: 1px solid #d5dde8; border-radius: 8px; padding: 1rem; }
+label { font-weight: 600; font-size: 0.9rem; }
+input, textarea { padding: 0.5rem; font: inherit; border: 1px solid #d5dde8; border-radius: 6px; }
+button { align-self: flex-start; margin-top: 0.5rem; padding: 0.5rem 1rem; font: inherit; color: #fff; background: #1b6ca8; border: 0; border-radius: 6px; cursor: pointer; }
+button:hover { background: #14507f; }
+.error { margin: 0; color: #b23a3a; }
+.list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
