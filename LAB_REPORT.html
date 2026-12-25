@@ -21,6 +21,14 @@
     <strong>Course name</strong><span>Full-Stack Software Development</span>
   </div>
 
+  <h2>Completed Tasks</h2>
+  <ul>
+    <li>Verified Docker with the hello-world image; created the application folders.</li>
+    <li>Implemented the Spring Boot/MongoDB API with required-field and length validation.</li>
+    <li>Added six backend JUnit tests and three Selenium end-to-end tests.</li>
+    <li>Built the React + TypeScript UI, Dockerfiles, nginx proxy, Compose stack, and persistent MongoDB volume.</li>
+  </ul>
+
   <h2>Task 8 Answers</h2>
   <div class="answer"><strong>1. Docker image versus container</strong><p>An image is a read-only build template containing application files and runtime dependencies. A container is a running instance of an image with its own writable layer and process state. Docker Compose built <code>feedback-backend</code> and <code>feedback-frontend</code>; MongoDB used the ready-made <code>mongo:7</code> image.</p></div>
   <div class="answer"><strong>2. Why Dockerfiles use two stages</strong><p>The first stage provides build tools and dependencies and creates the compiled result. The backend stage compiles the Maven JAR; the frontend stage compiles React and generates <code>dist</code>. The second stage copies only the runnable JAR or static files into a smaller runtime image, excluding source code and build tools.</p></div>
@@ -38,8 +46,13 @@
   <p>Persistence check: feedback remained available after <code>docker compose down</code> and <code>docker compose up -d</code>.</p>
   <h2>Screenshots</h2>
   <p><strong>Patient Feedback Box UI</strong></p>
-  <img src="feedback-ui.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <img src="e2e-tests/screenshots/feedback-ui.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <p><strong>Empty-form validation</strong></p>
+  <img src="e2e-tests/screenshots/feedback-validation.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <p><strong>Feedback after reload</strong></p>
+  <img src="e2e-tests/screenshots/feedback-reload.png" style="max-width:100%; border:1px solid #d1d5db;">
   <p><strong>REST API response</strong></p>
-  <img src="feedback-api.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <img src="e2e-tests/screenshots/feedback-api.png" style="max-width:100%; border:1px solid #d1d5db;">
+  <p>Complete formatted submission report: <a href="LAB_SHEET_13_REPORT.pdf">LAB_SHEET_13_REPORT.pdf</a></p>
 </body>
 </html>

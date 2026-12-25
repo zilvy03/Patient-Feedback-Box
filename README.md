@@ -2,6 +2,8 @@
 
 COSC 32133 / BECS 32263 Full-Stack Software Development - Lab Sheet 13
 
+The completed submission report, including Task 8 answers and browser screenshots, is [LAB_SHEET_13_REPORT.pdf](./LAB_SHEET_13_REPORT.pdf). Screenshot source files are in `e2e-tests/screenshots/`.
+
 - Name: A. P. D. C. Pathirana
 - Student ID: PS/2022/173
 - Date: 25 December 2026

@@ -30,6 +30,7 @@ class FeedbackE2ETest {
         if (Boolean.getBoolean("headless")) {
             options.addArguments("--headless=new");
         }
+        options.addArguments("--window-size=1280,1200");
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.get(BASE_URL);
@@ -48,29 +49,36 @@ class FeedbackE2ETest {
         driver.findElement(By.id("submit")).click();
     }
 
+    private void saveScreenshot(String filename) throws Exception {
+        Files.createDirectories(Path.of("screenshots"));
+        Files.copy(
+                ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath(),
+                Path.of("screenshots", filename),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+    }
+
     @Test
     void submittedFeedbackAppearsInTheList() throws Exception {
         String message = "Very caring staff " + System.currentTimeMillis();
         submitFeedback("Selenium Tester", message);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.id("feedback-list"), message));
-        Files.createDirectories(Path.of("screenshots"));
-        Files.copy(
-                ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath(),
-                Path.of("screenshots/feedback-ui.png"),
-                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        saveScreenshot("feedback-ui.png");
+        driver.get(BASE_URL + "/api/feedback");
+        saveScreenshot("feedback-api.png");
     }
 
     @Test
-    void emptyFormShowsAnErrorMessage() {
+    void emptyFormShowsAnErrorMessage() throws Exception {
         driver.findElement(By.id("submit")).click();
         String text = wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.id("error"))).getText();
         assertTrue(text.contains("Please enter your name and a message"));
+        saveScreenshot("feedback-validation.png");
     }
 
     @Test
-    void feedbackIsStillThereAfterReload() {
+    void feedbackIsStillThereAfterReload() throws Exception {
         String message = "Clean ward " + System.currentTimeMillis();
         submitFeedback("Selenium Tester", message);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
@@ -78,5 +86,6 @@ class FeedbackE2ETest {
         driver.navigate().refresh();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.id("feedback-list"), message));
+        saveScreenshot("feedback-reload.png");
     }
 }
