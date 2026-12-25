@@ -10,8 +10,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 class FeedbackE2ETest {
     private static final String BASE_URL =
@@ -45,11 +49,16 @@ class FeedbackE2ETest {
     }
 
     @Test
-    void submittedFeedbackAppearsInTheList() {
+    void submittedFeedbackAppearsInTheList() throws Exception {
         String message = "Very caring staff " + System.currentTimeMillis();
         submitFeedback("Selenium Tester", message);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
                 By.id("feedback-list"), message));
+        Files.createDirectories(Path.of("screenshots"));
+        Files.copy(
+                ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath(),
+                Path.of("screenshots/feedback-ui.png"),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     @Test
